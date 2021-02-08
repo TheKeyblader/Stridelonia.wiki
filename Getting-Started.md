@@ -74,16 +74,24 @@ Now it time to do the fusion of the UI to main to do the first solution.
 13. Create a folder AvaloniaAssets on the main project to avoid conflicts with assets of stride.  
     Then copy the content of the Assets folder from the UI project to AvaloniaAssets of the main folder.
 
-14. Copy all files and folders from the UI project to the main project in a folder called UI (Except Program.cs)
+14. Add these lines to the main project csproj  
+    To allow assets from the AvaloniaAssets folder to be referenced for avalonia.
+```xml
+  <ItemGroup>
+    <AvaloniaResource Include="AvaloniaAssets\**" />
+  </ItemGroup>
+```
 
-15. Add the missings avalonia packages to main project
+15. Copy all files and folders from the UI project to the main project in a folder called UI (Except Program.cs)
+
+16. Add the missings avalonia packages to main project
     - Avalonia
     - Avalonia.Desktop
     - Avalonia.ReactiveUI
     - Avalonia.Diagnostics
-16. In MainWindow.xaml correct the path to Icon from "/Assets/avalonia-logo.ico" to "/AvaloniaAssets/avalonia-logo.ico"
+17. In MainWindow.xaml correct the path to Icon from "/Assets/avalonia-logo.ico" to "/AvaloniaAssets/avalonia-logo.ico"
 
-17. Finish! 🎉 
+18. Finish! 🎉 
 
 
 
