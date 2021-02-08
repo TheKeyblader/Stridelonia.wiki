@@ -1,1 +1,1 @@
-TODO
+Just in case there are some templates in the templates folder.
