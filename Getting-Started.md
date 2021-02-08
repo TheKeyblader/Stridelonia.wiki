@@ -1,1 +1,89 @@
-TODO
+This tutorial was made with stride 4.0.1.1400 (.NET 5)
+
+1. Start Stride and create a new game.
+
+2. Optionnal (Very Recommmended) Use this tutorial to [clean UI](https://github.com/herocrab/StrideCleanUI).
+
+3. Open the file .sln of your project or use the "open in ide" button from the game studio
+
+Now we are two solutions:
+
+- You can add Avalonia to your main project.  
+  Making this is easier to communicate with stride code.  
+  But your code may be less clean.
+- You can add Avalonia to this own project.
+  Making this makes your code cleaner.  
+  But you will need some intermediate interfaces in another project.  
+  Making the project more complicated to code.
+
+Now I will explain the second solution as the first need the second.
+For the next step you will need to install this [extension](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio)
+
+4. Change the target of your main project to .NET 5
+
+5. Create an project called "YourProjectName".UI with one of the templates of Avalonia
+
+![Visual studio creation dialog](https://i.gyazo.com/cc547ca23d7376964182e48d54801b19.png)
+
+6. Reference the ui project to main.
+
+7. If you use the second solution. create .net core library project called "YourProjectName".Core .  
+   Change the project target to .net 5.0 and add an project references to core to your main project and ui project
+
+8. We will make the previewer working with "YourProjectName".Windows .  
+   To do this add this lines to your app file.
+   ```CSharp
+   public static AppBuilder BuildAvaloniaApp()
+       => AppBuilder.Configure<App>()
+           .UsePlatformDetect()
+           .LogToTrace()
+           .UseReactiveUI();
+   ```
+Now we will make stridelonia load your avalonia aplication.
+
+9. Add Stridelonia package to your main project.
+
+10. Create an class called Game that inherits from **StrideloniaGame**
+
+```CSharp
+    public class Game : StrideloniaGame
+    {
+
+    }
+```
+
+11. Create a public contructor and this line of code
+```CSharp
+        public Game() : base()
+        {
+            AvaloniaLocator.CurrentMutable.BindToSelf(new StridePlatformOptions
+            {
+                ApplicationType = typeof(App),
+                ConfigureApp = builder => builder.LogToTrace().UseReactiveUI(),
+                WaitCopyTexture = true
+            });
+        }
+```
+12. Use this game class in app class of every executable project.
+
+Now normally you will see an Welcome to Avalonia if we execute the project  
+We have finish the second solution. (12 step too long need to find better method 🤔)
+
+Now it fusionnate the ui to main to do the first solution.
+
+13. Create an folder AvaloniaAssets on main project to avoid conflicts with assets of stride.  
+    Then copy the content of Assets folder from ui project to AvaloniaAssets of main folder.
+
+14. Copy all files and folders from ui project to main project in an folder called UI (Except Program.cs)
+
+15. Add the missings avalonia packages to main project
+    - Avalonia
+    - Avalonia.Desktop
+    - Avalonia.ReactiveUI
+    - Avalonia.Diagnostics
+16. In MainWindow.xaml correct the path to Icon from "/Assets/avalonia-logo.ico" to "/AvaloniaAssets/avalonia-logo.ico"
+
+17. Finish ! 🎉 
+
+
+
