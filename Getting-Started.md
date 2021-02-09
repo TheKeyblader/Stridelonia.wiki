@@ -41,7 +41,8 @@ For the next step you will need to install this [extension](https://marketplace.
    ```
 Now we will make Stridelonia load your Avalonia application.
 
-9. Add the Stridelonia package to your main project.
+9. Add the [Stridelonia](https://www.nuget.org/packages/Stridelonia/) package to your main project.  
+   Install also [Stridelonia.Avalonia](https://www.nuget.org/packages/Stridelonia.Avalonia/) package to your UI project
 
 10. Create a class called Game that inherits from **StrideloniaGame**
 
